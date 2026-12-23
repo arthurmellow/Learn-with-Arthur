@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 2: Python Data Types</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="back" href="index.html">&larr; Back to all lessons</a>
+    <h1 class="logo">Level 2: Data Types</h1>
+    <p class="tagline">The Pizza Shop</p>
+  </header>
+
+  <main class="lesson">
+
+    <p>You just got a job at Arthur's Pizza Shop. Your boss hands you an order slip. Every slip has three kinds of information on it.</p>
+    <p>Python needs to know which kind is which. These kinds are called data types.</p>
+
+    <h2 class="section-title">Numbers</h2>
+    <pre><code>pizzas = 3</code></pre>
+    <p>How many pizzas did the customer order? That's a whole number. Python calls it an <strong>int</strong>.</p>
+
+    <h2 class="section-title">Text</h2>
+    <pre><code>customer = "Amina"</code></pre>
+    <p>The customer's name is text. Python calls text a <strong>string</strong>, and it always goes inside quotes.</p>
+
+    <h2 class="section-title">Yes or no</h2>
+    <pre><code>delivery = True</code></pre>
+    <p>Is it a delivery order? That's True or False. Python calls this a <strong>boolean</strong>. True and False always start with a capital letter.</p>
+
+    <h2 class="section-title">Ask Python the type</h2>
+    <pre><code>print(type(pizzas))
+print(type(customer))
+print(type(delivery))</code></pre>
+    <p>Python answers int, str and bool.</p>
+
+    <h2 class="section-title">Why types matter</h2>
+    <pre><code>print(pizzas + 2)
+print(customer + " is hungry")</code></pre>
+    <p>Numbers do math, so the first line gives 5. Text sticks together, so the second line glues two pieces of text. But mixing a name and a number, like <code>customer + pizzas</code>, gives an error.</p>
+
+    <div class="challenge">
+      <span class="level">Your Challenge</span>
+      <p>Make an order slip for a friend. Create three boxes: how many pizzas, the friend's name, and whether it's delivery. Print all three, then print the type of each one.</p>
+      <p>Got it working? You just used all three basic data types. Level 3 is next.</p>
+    </div>
+
+    <div class="challenge bonus">
+      <span class="level">Bonus round</span>
+      <p>A pizza costs 12.5. That's a number with a decimal point, called a <strong>float</strong>. Make a box called <code>price</code> with 12.5, then print <code>pizzas * price</code> to get the total bill. Finally, print <code>type(price)</code>.</p>
+    </div>
+
+  </main>
+
+</body>
+</html>
