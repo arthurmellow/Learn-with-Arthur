@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 1: Python Variables</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="back" href="index.html">&larr; Back to all lessons</a>
+    <h1 class="logo">Level 1: Python Variables</h1>
+    <p class="tagline">The Moving Day</p>
+  </header>
+
+  <main class="lesson">
+
+    <p>Imagine you're moving into a new room. You've got a pile of empty boxes and a marker. What do you do? You stick a label on each box so you know what's inside.</p>
+    <p>Python does the exact same thing. Those labeled boxes are called <strong>variables</strong>.</p>
+
+    <h2 class="section-title">Your first box</h2>
+    <pre><code>name = "Arthur"</code></pre>
+    <p>Boom. You just made a box labeled <code>name</code>, and the word Arthur is sitting inside it.</p>
+    <p>The equals sign doesn't mean "is equal to" like in maths. It means "put this inside the box".</p>
+
+    <h2 class="section-title">Open the box</h2>
+    <pre><code>print(name)</code></pre>
+    <p>Python opens the box and shouts it back at you: Arthur.</p>
+
+    <h2 class="section-title">Boxes hold different things</h2>
+    <pre><code>age = 20
+print(age)</code></pre>
+    <p>Words are called <strong>strings</strong> and always sit inside quotes. Numbers have no quotes. That's the whole difference.</p>
+
+    <h2 class="section-title">Swap what's inside</h2>
+    <pre><code>name = "Arthur"
+print(name)
+name = "Developer Arthur"
+print(name)</code></pre>
+    <p>Same box, new thing inside. Python forgets the old one and keeps the new one.</p>
+
+    <h2 class="section-title">Name your boxes well</h2>
+    <ul>
+      <li>Use clear names like <code>favorite_food</code>, not <code>x</code>.</li>
+      <li>No spaces. Use an underscore instead.</li>
+      <li>Don't start with a number.</li>
+    </ul>
+
+    <div class="challenge">
+      <span class="level">Your Challenge</span>
+      <p>Make a box called <code>favorite_food</code>. Put your favorite food inside. Then print it.</p>
+      <p>Got it working? You just wrote real code. Level 2 is coming, where we make the boxes do maths.</p>
+    </div>
+
+    <div class="challenge bonus">
+      <span class="level">Bonus round</span>
+      <p>Make two boxes, <code>first_name</code> and <code>last_name</code>, then print both. Can you print them on one line? Hint: try a comma between them inside <code>print</code>.</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Made by Arthur, learning and teaching as I go.</p>
+  </footer>
+
+</body>
+</html>

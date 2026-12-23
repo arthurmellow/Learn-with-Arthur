@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fdf6e3;
+  color: #2b2118;
+  font-family: 'Nunito', sans-serif;
+  line-height: 1.6;
+}
+
+.top {
+  text-align: center;
+  padding: 3.5rem 1rem 2rem;
+}
+
+.logo {
+  font-family: 'Caveat', cursive;
+  font-size: 3.5rem;
+  color: #e8590c;
+  transform: rotate(-2deg);
+}
+
+.tagline {
+  font-size: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 3rem;
+}
+
+.section-title {
+  font-family: 'Caveat', cursive;
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  justify-content: center;
+}
+
+.card {
+  flex: 1 1 250px;
+  background: #fff8dc;
+  padding: 1.5rem;
+  border: 2px solid #2b2118;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #2b2118;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s;
+}
+
+.card-one { transform: rotate(-1.5deg); }
+.card-two { transform: rotate(1deg); }
+.card-three { transform: rotate(-0.8deg); }
+
+a.card:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.level {
+  display: inline-block;
+  background: #e8590c;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 3px;
+  margin-bottom: 0.6rem;
+}
+
+.card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+}
+
+.go {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-weight: 700;
+  color: #e8590c;
+}
+
+.soon {
+  opacity: 0.6;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.95rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #e8590c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back:hover {
+  text-decoration: underline;
+}
+
+.lesson {
+  max-width: 720px;
+}
+
+.lesson p,
+.lesson ul {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.lesson ul {
+  padding-left: 1.5rem;
+}
+
+.lesson .section-title {
+  margin-top: 2rem;
+}
+
+pre {
+  background: #2b2118;
+  color: #fdf6e3;
+  padding: 1rem 1.2rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  box-shadow: 4px 4px 0 #e8590c;
+}
+
+code {
+  font-family: Consolas, monospace;
+}
+
+p code,
+li code {
+  background: #ffe8cc;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+}
+
+.challenge {
+  background: #fff8dc;
+  border: 2px solid #2b2118;
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 #2b2118;
+  padding: 1.3rem 1.5rem;
+  margin-top: 2rem;
+  transform: rotate(-0.6deg);
+}
+
+.challenge.bonus {
+  transform: rotate(0.6deg);
+  border-style: dashed;
+}
