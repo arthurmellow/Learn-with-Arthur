@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 3: Making Decisions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top">
+    <a class="back" href="index.html">&larr; Back to all lessons</a>
+    <h1 class="logo">Level 3: Making Decisions</h1>
+    <p class="tagline">The Bouncer</p>
+  </header>
+
+  <main class="lesson">
+
+    <p>Picture a club with a big bouncer at the door. He looks at every person and makes a choice. Old enough? Come in. Too young? Sorry, not tonight.</p>
+    <p>Your code can make choices just like that. It checks something, and then it picks what to do.</p>
+
+    <h2 class="section-title">The if</h2>
+    <pre><code>age = 20
+
+if age >= 18:
+    print("Welcome in!")</code></pre>
+    <p>The word <code>if</code> asks a question. Is age 18 or more? If the answer is yes, Python runs the line underneath. The four spaces before print matter. They tell Python which line belongs to the if.</p>
+
+    <h2 class="section-title">The else</h2>
+    <pre><code>age = 15
+
+if age >= 18:
+    print("Welcome in!")
+else:
+    print("Sorry, not tonight.")</code></pre>
+    <p>The <code>else</code> is the bouncer's other answer. If the if is not true, Python runs the else part instead. Change age and run it again to see both answers.</p>
+
+    <h2 class="section-title">Comparing things</h2>
+    <pre><code>age > 18     # bigger than
+age < 18     # smaller than
+age >= 18    # bigger than or equal to
+age == 18    # exactly equal to
+age != 18    # not equal to</code></pre>
+    <p>Careful with the double equals. One equals sign puts something in a box. Two equals signs ask a question. The answer is always True or False, remember those from the Pizza Shop?</p>
+
+    <h2 class="section-title">More than two choices</h2>
+    <pre><code>age = 70
+
+if age >= 65:
+    print("VIP entrance, sir!")
+elif age >= 18:
+    print("Welcome in!")
+else:
+    print("Sorry, not tonight.")</code></pre>
+    <p><code>elif</code> means else if. Python checks from the top and stops at the first yes. So put the most special case first.</p>
+
+    <div class="challenge">
+      <span class="level">Your Challenge</span>
+      <p>Make a box called <code>score</code> and put a number in it. Write an if and else that prints "You passed!" when the score is 50 or more, and "Try again!" when it is not.</p>
+      <p>Got it working? Your code just made a decision. Level 4 is next.</p>
+    </div>
+
+    <div class="challenge bonus">
+      <span class="level">Bonus round</span>
+      <p>Add an elif so a score of 80 or more prints "Amazing!". Remember, Python checks from the top, so which one goes first?</p>
+    </div>
+
+  </main>
+
+</body>
+</html>
