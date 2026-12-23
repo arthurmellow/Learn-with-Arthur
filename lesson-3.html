@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-level="3">
 
   <header class="top">
     <a class="back" href="index.html">&larr; Back to all lessons</a>
@@ -65,8 +65,19 @@ else:
       <span class="level">Bonus round</span>
       <p>Add an elif so a score of 80 or more prints "Amazing!". Remember, Python checks from the top, so which one goes first?</p>
     </div>
+    
+<div class="quiz" id="quiz" data-answer="a"
+     data-hint="Two equals signs ask a question. One equals sign puts something in a box.">
+  <span class="level">Quiz time</span>
+  <p>Which line asks whether age is exactly 18?</p>
+  <button class="option" data-value="a">age == 18</button>
+  <button class="option" data-value="b">age = 18</button>
+  <button class="option" data-value="c">age =! 18</button>
+  <p class="quiz-message"></p>
+  <a class="next-lesson locked">Next lesson &rarr;</a>
+</div>
 
   </main>
-
+<script src="quiz.js"></script>
 </body>
 </html>

@@ -167,3 +167,64 @@ li code {
   transform: rotate(0.6deg);
   border-style: dashed;
 }
+
+/* Quiz box */
+.quiz {
+  background: #fff8ec;
+  border: 2px dashed #e8833a;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 32px 0;
+}
+
+.quiz .option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 8px 0;
+  padding: 12px 16px;
+  font-size: 1rem;
+  background: #ffffff;
+  border: 2px solid #e8833a;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.quiz .option:hover {
+  background: #ffe9d2;
+}
+
+.quiz-message.good {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.quiz-message.bad {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.next-lesson {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 20px;
+  background: #e8833a;
+  color: #ffffff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.next-lesson.locked {
+  background: #cfc6b8;
+  color: #7a7266;
+  pointer-events: none;
+}
+
+/* Locked cards on the home page */
+.card.locked {
+  opacity: 0.55;
+  filter: grayscale(0.8);
+  cursor: not-allowed;
+  pointer-events: none;
+}

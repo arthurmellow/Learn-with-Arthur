@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Level 2: Python Data Types</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-level="2">
 
   <header class="top">
     <a class="back" href="index.html">&larr; Back to all lessons</a>
@@ -55,7 +55,18 @@ print(customer + " is hungry")</code></pre>
       <p>A pizza costs 12.5. That's a number with a decimal point, called a <strong>float</strong>. Make a box called <code>price</code> with 12.5, then print <code>pizzas * price</code> to get the total bill. Finally, print <code>type(price)</code>.</p>
     </div>
 
-  </main>
+    <div class="quiz" id="quiz" data-answer="b" data-next="lesson-2.html"
+     data-hint="A box has a name on the outside and a value inside. Which line puts 5 in a box called score?">
+  <span class="level">Quiz time</span>
+  <p>Which line makes a box called score with 5 inside?</p>
+  <button class="option" data-value="a">5 = score</button>
+  <button class="option" data-value="b">score = 5</button>
+  <button class="option" data-value="c">score == 5</button>
+  <p class="quiz-message"></p>
+  <a class="next-lesson locked">Next lesson &rarr;</a>
+</div>
 
+  </main>
+<script src="quiz.js"></script>
 </body>
 </html>
