@@ -66,16 +66,17 @@ else:
       <p>Add an elif so a score of 80 or more prints "Amazing!". Remember, Python checks from the top, so which one goes first?</p>
     </div>
     
-<div class="quiz" id="quiz" data-answer="a"
-     data-hint="Two equals signs ask a question. One equals sign puts something in a box.">
-  <span class="level">Quiz time</span>
-  <p>Which line asks whether age is exactly 18?</p>
-  <button class="option" data-value="a">age == 18</button>
-  <button class="option" data-value="b">age = 18</button>
-  <button class="option" data-value="c">age =! 18</button>
-  <p class="quiz-message"></p>
-  <a class="next-lesson locked">Next lesson &rarr;</a>
-</div>
+<section class="quiz" id="quiz" data-lesson="3" data-hint="Hint: the bouncer checks age with a comparison sign. Greater than or equal to is written >=.">
+  <h2>Quiz time</h2>
+  <p class="quiz-question">The bouncer only lets in people aged 18 or older. Which condition checks that?</p>
+  <div class="quiz-options">
+    <button class="quiz-option" data-correct="false">if age &lt; 18:</button>
+    <button class="quiz-option" data-correct="true">if age &gt;= 18:</button>
+    <button class="quiz-option" data-correct="false">if age = 18:</button>
+  </div>
+  <p class="quiz-feedback" id="quiz-feedback"></p>
+  <a class="next-btn locked" id="next-btn" href="index.html">Back to home 🔒</a>
+</section>
 
   </main>
 <script src="quiz.js"></script>
