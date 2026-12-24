@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6: Functions | Learn With Arthur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a href="index.html">&larr; Back to home</a>
+    <h1>Level 6: Functions</h1>
+    <h2>Robo's New Tricks</h2>
+
+    <p>Robo is getting clever. But every time you want it to wave, you have to write the same three lines again. That is tiring.</p>
+    <p>A <strong>function</strong> lets you teach Robo a trick once, give it a name, and use it whenever you want.</p>
+
+    <h3>Teaching a trick</h3>
+    <pre><code>def wave():
+    print("Robo lifts its arm")
+    print("Robo moves it side to side")
+    print("Hello!")</code></pre>
+    <p>The word <code>def</code> means "I am defining a new trick." Then comes the name, then brackets and a colon. The lines inside are indented, just like in a loop.</p>
+
+    <h3>Using the trick</h3>
+    <pre><code>wave()
+wave()</code></pre>
+    <p>Writing the name with brackets is called calling the function. Robo waves twice, and you only wrote the steps once.</p>
+
+    <h3>Tricks that take a message</h3>
+    <pre><code>def greet(name):
+    print("Hello,", name)
+
+greet("Sam")
+greet("Amina")</code></pre>
+    <p>The word inside the brackets, name, is a box that gets filled when you call the function. Each call can fill it with something different.</p>
+
+    <h3>Challenge</h3>
+    <p>Teach Robo a trick called cheer that prints "Hip hip hooray!". Then call it three times.</p>
+    <pre><code>def cheer():
+    print("Hip hip hooray!")
+
+cheer()
+cheer()
+cheer()</code></pre>
+
+    <h3>Bonus round</h3>
+    <p>Combine it with a loop. Teach Robo a trick that cleans a room, then loop it over a list of rooms.</p>
+    <pre><code>def clean(room):
+    print("Cleaning the", room)
+
+for room in ["kitchen", "hall", "garage"]:
+    clean(room)</code></pre>
+
+    <section class="quiz" id="quiz" data-lesson="6" data-hint="Hint: the word that starts a new function is def, short for define.">
+      <h2>Quiz time</h2>
+      <p class="quiz-question">Which word do you use to teach Python a brand new function?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">make</button>
+        <button class="quiz-option" data-correct="true">def</button>
+        <button class="quiz-option" data-correct="false">call</button>
+      </div>
+      <p class="quiz-feedback" id="quiz-feedback"></p>
+      <a class="next-btn locked" id="next-btn" href="lesson-7.html">Next lesson 🔒</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Arthur, learning and teaching as I go.</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

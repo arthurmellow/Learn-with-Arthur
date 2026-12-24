@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5: Lists | Learn With Arthur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a href="index.html">&larr; Back to home</a>
+    <h1>Level 5: Lists</h1>
+    <h2>The Backpack</h2>
+
+    <p>Robo is going on a trip. It needs a backpack. But so far you only know how to keep one thing in one box, like a single variable.</p>
+    <p>A backpack holds many things at once. In Python, that is called a <strong>list</strong>.</p>
+
+    <h3>Making a list</h3>
+    <pre><code>backpack = ["water", "map", "snack"]
+print(backpack)</code></pre>
+    <p>Square brackets hold the list. Commas separate the items. Each item is a string, so it sits inside quotes.</p>
+
+    <h3>Getting one item out</h3>
+    <pre><code>print(backpack[0])</code></pre>
+    <p>This prints water. Python counts from zero, so the first item is number 0, the second is number 1, and so on.</p>
+
+    <h3>Adding and removing</h3>
+    <pre><code>backpack.append("torch")
+backpack.remove("map")
+print(backpack)</code></pre>
+    <p>The append part adds an item at the end. The remove part takes one out. Now the backpack holds water, snack and torch.</p>
+
+    <h3>Challenge</h3>
+    <p>Make a list called games with three of your favourite games. Add one more with append, then print the whole list.</p>
+    <pre><code>games = ["football", "chess", "tag"]
+games.append("hide and seek")
+print(games)</code></pre>
+
+    <h3>Bonus round</h3>
+    <p>Remember loops? Combine them. Make Robo unpack the bag one item at a time.</p>
+    <pre><code>for item in backpack:
+    print("Unpacking", item)</code></pre>
+    <p>The loop visits every item in the list, one by one. Try it with your games list too.</p>
+
+    <section class="quiz" id="quiz" data-lesson="5" data-hint="Hint: Python counts from zero, so the first item is number 0.">
+      <h2>Quiz time</h2>
+      <p class="quiz-question">Here is a list: fruits = ["apple", "mango", "banana"]. What does print(fruits[1]) show?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">apple</button>
+        <button class="quiz-option" data-correct="true">mango</button>
+        <button class="quiz-option" data-correct="false">banana</button>
+      </div>
+      <p class="quiz-feedback" id="quiz-feedback"></p>
+      <a class="next-btn locked" id="next-btn" href="lesson-6.html">Next lesson 🔒</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Arthur, learning and teaching as I go.</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

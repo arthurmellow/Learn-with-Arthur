@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 8: Mini Project | Learn With Arthur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a href="index.html">&larr; Back to home</a>
+    <h1>Level 8: Mini Project</h1>
+    <h2>Robo's Quiz Game</h2>
+
+    <p>You made it to the final level. No new topic this time. Today you build a real game, using everything you have learned: variables, if, loops, lists, functions and dictionaries.</p>
+    <p>The game: Robo asks questions, you type answers, and Robo keeps your score.</p>
+
+    <h3>Step 1: the questions</h3>
+    <p>A dictionary holds each question with its answer.</p>
+    <pre><code>questions = {
+    "What is 2 + 2?": "4",
+    "What colour is the sky on a clear day?": "blue",
+    "How many legs does a spider have?": "8"
+}</code></pre>
+
+    <h3>Step 2: a function that asks one question</h3>
+    <pre><code>def ask(question, answer):
+    reply = input(question + " ")
+    if reply.lower() == answer:
+        print("Correct!")
+        return 1
+    else:
+        print("Not quite. The answer was", answer)
+        return 0</code></pre>
+    <p>The function returns 1 for a right answer and 0 for a wrong one. The lower part turns the reply into small letters, so Blue and blue both count.</p>
+
+    <h3>Step 3: a loop that plays the game</h3>
+    <pre><code>score = 0
+for question in questions:
+    score = score + ask(question, questions[question])
+
+print("Game over! Robo says you scored", score, "out of", len(questions))</code></pre>
+    <p>The loop goes through every question, asks it, and adds the result to the score. Run all three steps together as one program and play it.</p>
+
+    <h3>Challenge</h3>
+    <p>Add two more questions of your own to the dictionary. Make them about something you love, like football or music.</p>
+
+    <h3>Bonus round</h3>
+    <p>Make Robo give a message at the end, depending on the score.</p>
+    <pre><code>if score == len(questions):
+    print("Perfect! Robo is proud.")
+elif score &gt;= 1:
+    print("Good try! Play again.")
+else:
+    print("Robo believes in you. Try again!")</code></pre>
+
+    <section class="quiz" id="quiz" data-lesson="8" data-hint="Hint: look at which of the three steps uses a loop to go through every question.">
+      <h2>Final quiz</h2>
+      <p class="quiz-question">In Robo's game, what holds all the questions and their answers?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">a loop</button>
+        <button class="quiz-option" data-correct="true">a dictionary</button>
+        <button class="quiz-option" data-correct="false">a score</button>
+      </div>
+      <p class="quiz-feedback" id="quiz-feedback"></p>
+      <a class="next-btn locked" id="next-btn" href="index.html">Back to home 🔒</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Arthur, learning and teaching as I go.</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

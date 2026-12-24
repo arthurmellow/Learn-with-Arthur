@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 7: Dictionaries | Learn With Arthur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a href="index.html">&larr; Back to home</a>
+    <h1>Level 7: Dictionaries</h1>
+    <h2>Robo's Contact Book</h2>
+
+    <p>Robo wants a contact book. A list could hold the phone numbers, but then you would have to remember that number 0 belongs to Sam and number 1 belongs to Amina. That gets messy fast.</p>
+    <p>A <strong>dictionary</strong> fixes this. Each item has a name tag, called a key, and a value that goes with it. You look things up by the name, not by a number.</p>
+
+    <h3>Making a dictionary</h3>
+    <pre><code>contacts = {"Sam": "0772 111 222", "Amina": "0703 333 444"}
+print(contacts)</code></pre>
+    <p>Curly brackets hold it. Each entry is a key, a colon, then its value. Commas separate the entries.</p>
+
+    <h3>Looking something up</h3>
+    <pre><code>print(contacts["Sam"])</code></pre>
+    <p>This prints Sam's number. You asked with the key, and Python handed back the value.</p>
+
+    <h3>Adding and changing</h3>
+    <pre><code>contacts["Joel"] = "0755 555 666"
+contacts["Sam"] = "0772 999 000"
+print(contacts)</code></pre>
+    <p>A new key adds a new entry. An old key gets its value replaced. Sam has a new number now, and Joel is in the book.</p>
+
+    <h3>Challenge</h3>
+    <p>Make a dictionary called ages with three friends and their ages. Then print one friend's age by looking up their name.</p>
+    <pre><code>ages = {"Sam": 14, "Amina": 15, "Joel": 13}
+print(ages["Amina"])</code></pre>
+
+    <h3>Bonus round</h3>
+    <p>Loop over the whole contact book and print every name with its number.</p>
+    <pre><code>for name in contacts:
+    print(name, "->", contacts[name])</code></pre>
+    <p>The loop gives you each key in turn, and you use the key to fetch the value.</p>
+
+    <section class="quiz" id="quiz" data-lesson="7" data-hint="Hint: you look things up in a dictionary with the key, the name tag, not a position number.">
+      <h2>Quiz time</h2>
+      <p class="quiz-question">Here is a dictionary: pets = {"Rex": "dog", "Tom": "cat"}. What does print(pets["Tom"]) show?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">dog</button>
+        <button class="quiz-option" data-correct="true">cat</button>
+        <button class="quiz-option" data-correct="false">Tom</button>
+      </div>
+      <p class="quiz-feedback" id="quiz-feedback"></p>
+      <a class="next-btn locked" id="next-btn" href="lesson-8.html">Next lesson 🔒</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Arthur, learning and teaching as I go.</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4: Loops | Learn With Arthur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a href="index.html">&larr; Back to home</a>
+    <h1>Level 4: Loops</h1>
+    <h2>The Cleaning Robot</h2>
+
+    <p>Meet Robo. Robo cleans your room. But Robo has a problem: it only understands one instruction at a time.</p>
+    <p>To clean 5 tiles, you would have to say "clean a tile" five times. That is boring. And what if the room has 500 tiles?</p>
+    <p>That is why Python has <strong>loops</strong>. A loop tells Python: "do this again and again, for me."</p>
+
+    <h3>The for loop</h3>
+    <pre><code>for tile in range(5):
+    print("Cleaning tile", tile)</code></pre>
+    <p>This runs the print line 5 times. The word <code>range(5)</code> means count from 0 up to 4. Python counts from zero, remember that.</p>
+    <p>Notice the spaces at the start of the print line. Those spaces tell Python which lines are inside the loop.</p>
+
+    <h3>Challenge</h3>
+    <p>Robo needs to clean 3 windows. Write a loop that prints "Cleaning window" three times.</p>
+    <pre><code>for window in range(3):
+    print("Cleaning window")</code></pre>
+
+    <h3>Bonus round</h3>
+    <p>Make Robo count down before it starts. Try this and watch what happens:</p>
+    <pre><code>for number in range(3, 0, -1):
+    print(number)
+print("Go, Robo!")</code></pre>
+    <p>The three numbers in range mean: start at 3, stop before 0, and go down by 1 each time.</p>
+
+    <section class="quiz" id="quiz" data-lesson="4" data-hint="Hint: range(4) gives you four numbers, and the loop runs once for each number.">
+      <h2>Quiz time</h2>
+      <p class="quiz-question">How many times does this loop print? for tile in range(4): print("Clean")</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">3 times</button>
+        <button class="quiz-option" data-correct="true">4 times</button>
+        <button class="quiz-option" data-correct="false">5 times</button>
+      </div>
+      <p class="quiz-feedback" id="quiz-feedback"></p>
+      <a class="next-btn locked" id="next-btn" href="lesson-5.html">Next lesson 🔒</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Arthur, learning and teaching as I go.</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
