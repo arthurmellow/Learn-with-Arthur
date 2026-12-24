@@ -5,7 +5,8 @@ const lockRules = [
   { page: 'lesson-5.html', needs: 'lesson4Passed' },
   { page: 'lesson-6.html', needs: 'lesson5Passed' },
   { page: 'lesson-7.html', needs: 'lesson6Passed' },
-  { page: 'lesson-8.html', needs: 'lesson7Passed' }
+  { page: 'lesson-8.html', needs: 'lesson7Passed' },
+  { page: 'lesson-9.html', needs: 'lesson8Passed' }
 ];
 
 lockRules.forEach(function (rule) {

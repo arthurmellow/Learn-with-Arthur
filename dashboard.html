@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Dashboard | Learn With Arthur</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .dash { max-width: 800px; margin: 0 auto; padding: 20px; }
+    .progress-wrap { background: #f3e3c8; border: 2px solid #2b2118; border-radius: 20px; height: 28px; overflow: hidden; margin: 10px 0 5px; }
+    .progress-bar { background: #e8590c; height: 100%; width: 0; transition: width 0.6s; }
+    .progress-text { font-weight: bold; margin-bottom: 25px; }
+    .lesson-list { display: flex; flex-direction: column; gap: 12px; }
+    .lesson-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fff8dc; border: 2px solid #2b2118; border-radius: 6px; padding: 14px 18px; box-shadow: 4px 4px 0 #2b2118; }
+    .lesson-row .info strong { display: block; }
+    .lesson-row .info span { font-size: 0.9rem; }
+    .badge { padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; white-space: nowrap; text-decoration: none; }
+    .badge.done { background: #c8f0c8; color: #1d5c1d; }
+    .badge.open { background: #e8590c; color: white; }
+    .badge.locked { background: #ddd; color: #666; }
+    .reset-btn { margin-top: 25px; padding: 10px 16px; border: 2px solid #2b2118; background: white; border-radius: 6px; cursor: pointer; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <main class="dash">
+    <a href="index.html">&larr; Back to home</a>
+    <h1>My Dashboard</h1>
+    <p id="message">Here is how far you have come.</p>
+
+    <div class="progress-wrap"><div class="progress-bar" id="bar"></div></div>
+    <p class="progress-text" id="progress-text"></p>
+
+    <div class="lesson-list" id="lesson-list"></div>
+
+    <button class="reset-btn" id="reset-btn">Reset my progress</button>
+  </main>
+
+  <footer>
+    <p>Made by Arthur, learning and teaching as I go.</p>
+  </footer>
+
+  <script>
+    const lessons = [
+      { n: 1, title: 'Python Variables', story: 'Moving Day', page: 'lesson-1.html' },
+      { n: 2, title: 'Data Types', story: 'The Pizza Shop', page: 'lesson-2.html' },
+      { n: 3, title: 'Making Decisions', story: 'The Bouncer', page: 'lesson-3.html' },
+      { n: 4, title: 'Loops', story: 'The Cleaning Robot', page: 'lesson-4.html' },
+      { n: 5, title: 'Lists', story: 'The Backpack', page: 'lesson-5.html' },
+      { n: 6, title: 'Functions', story: "Robo's New Tricks", page: 'lesson-6.html' },
+      { n: 7, title: 'Dictionaries', story: "Robo's Contact Book", page: 'lesson-7.html' },
+      { n: 8, title: 'Mini Project', story: "Robo's Quiz Game", page: 'lesson-8.html' },
+      { n: 9, title: 'Error Handling', story: 'Robo Bumps Into Walls', page: 'lesson-9.html' }
+    ];
+
+    const list = document.getElementById('lesson-list');
+    let passedCount = 0;
+    let nextOpenFound = false;
+
+    lessons.forEach(function (lesson) {
+      const passed = localStorage.getItem('lesson' + lesson.n + 'Passed') === 'yes';
+      const previousPassed = lesson.n === 1 || localStorage.getItem('lesson' + (lesson.n - 1) + 'Passed') === 'yes';
+      if (passed) passedCount++;
+
+      const row = document.createElement('div');
+      row.className = 'lesson-row';
+
+      const info = document.createElement('div');
+      info.className = 'info';
+      info.innerHTML = '<strong>Level ' + lesson.n + ': ' + lesson.title + '</strong><span>' + lesson.story + '</span>';
+
+      let badge;
+      if (passed) {
+        badge = document.createElement('a');
+        badge.className = 'badge done';
+        badge.href = lesson.page;
+        badge.textContent = 'Passed \u2713';
+      } else if (previousPassed) {
+        badge = document.createElement('a');
+        badge.className = 'badge open';
+        badge.href = lesson.page;
+        badge.textContent = nextOpenFound ? 'Open' : 'Continue \u2192';
+        nextOpenFound = true;
+      } else {
+        badge = document.createElement('span');
+        badge.className = 'badge locked';
+        badge.textContent = 'Locked \uD83D\uDD12';
+      }
+
+      row.appendChild(info);
+      row.appendChild(badge);
+      list.appendChild(row);
+    });
+
+    const percent = Math.round((passedCount / lessons.length) * 100);
+    document.getElementById('bar').style.width = percent + '%';
+    document.getElementById('progress-text').textContent = passedCount + ' of ' + lessons.length + ' lessons passed (' + percent + '%)';
+
+    if (passedCount === lessons.length) {
+      document.getElementById('message').textContent = 'You finished the whole course. Amazing work!';
+    } else if (passedCount === 0) {
+      document.getElementById('message').textContent = 'Welcome! Start with Level 1 and pass its quiz to unlock the next one.';
+    }
+
+    document.getElementById('reset-btn').addEventListener('click', function () {
+      if (confirm('Reset all your progress?')) {
+        lessons.forEach(function (lesson) {
+          localStorage.removeItem('lesson' + lesson.n + 'Passed');
+        });
+        location.reload();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 9: Error Handling | Learn With Arthur</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a href="index.html">&larr; Back to home</a>
+    <h1>Level 9: Error Handling</h1>
+    <h2>Robo Bumps Into Walls</h2>
+
+    <p>Robo is walking around the house. Sometimes it bumps into a wall. Bump! And the whole program crashes, with a scary red message.</p>
+    <p>Real programs hit problems all the time. A good programmer does not pretend they will not happen. They plan for them. In Python, you do that with <strong>try</strong> and <strong>except</strong>.</p>
+
+    <h3>A crash</h3>
+    <pre><code>age = int(input("How old are you? "))
+print("Next year you will be", age + 1)</code></pre>
+    <p>Type a number and it works. Type the word hello and Python crashes with a ValueError, because it cannot turn hello into a number.</p>
+
+    <h3>Catching the crash</h3>
+    <pre><code>try:
+    age = int(input("How old are you? "))
+    print("Next year you will be", age + 1)
+except ValueError:
+    print("Oops! Please type a number.")</code></pre>
+    <p>Python tries the lines under try. If a ValueError happens, it jumps to the except part instead of crashing. Robo bumps into the wall, says oops, and keeps going.</p>
+
+    <h3>Another common error</h3>
+    <pre><code>try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("You cannot divide by zero!")</code></pre>
+    <p>Dividing by zero is impossible, and Python raises a ZeroDivisionError. Now your program handles it politely.</p>
+
+    <h3>Challenge</h3>
+    <p>Write a program that asks for two numbers and divides the first by the second. Use try and except so it never crashes, even if the second number is zero or a word.</p>
+    <pre><code>try:
+    a = int(input("First number: "))
+    b = int(input("Second number: "))
+    print(a / b)
+except ValueError:
+    print("Please type numbers only.")
+except ZeroDivisionError:
+    print("You cannot divide by zero!")</code></pre>
+
+    <h3>Bonus round</h3>
+    <p>Make Robo keep asking until it gets a proper number. Combine a loop with try and except.</p>
+    <pre><code>while True:
+    try:
+        age = int(input("How old are you? "))
+        break
+    except ValueError:
+        print("That was not a number. Try again.")
+
+print("Got it, you are", age)</code></pre>
+    <p>The loop repeats forever until the break line runs, and that only happens when the number is valid.</p>
+
+    <section class="quiz" id="quiz" data-lesson="9" data-hint="Hint: the risky code goes under try, and the plan for when it fails goes under except.">
+      <h2>Quiz time</h2>
+      <p class="quiz-question">Where do you put the code that might crash?</p>
+      <div class="quiz-options">
+        <button class="quiz-option" data-correct="false">under except</button>
+        <button class="quiz-option" data-correct="true">under try</button>
+        <button class="quiz-option" data-correct="false">under break</button>
+      </div>
+      <p class="quiz-feedback" id="quiz-feedback"></p>
+      <a class="next-btn locked" id="next-btn" href="index.html">Back to home 🔒</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made by Arthur, learning and teaching as I go.</p>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

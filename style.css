@@ -240,3 +240,7 @@ li code {
 .next-btn.locked { background: #bbb; pointer-events: none; cursor: not-allowed; }
 
 a.card-locked { filter: grayscale(1); opacity: 0.55; pointer-events: none; cursor: not-allowed;}
+
+.progress-link-wrap { text-align: center; margin: 10px 0 30px; }
+.progress-link { display: inline-block; background: #e8590c; color: white; font-weight: bold; text-decoration: none; padding: 12px 22px; border: 2px solid #2b2118; border-radius: 6px; box-shadow: 4px 4px 0 #2b2118; transition: transform 0.15s; }
+.progress-link:hover { transform: translateY(-3px); }
