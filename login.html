@@ -31,6 +31,7 @@
       <button id="main-btn">Log in</button>
       <button id="switch-btn" class="switch">I'm new, create an account</button>
       <button id="logout-btn" class="switch" style="display:none">Log out</button>
+      <a href="index.html" onclick="localStorage.setItem('skipLogin','yes')" class="back-link">Continue without an account</a>
 
       <p id="login-message"></p>
     </div>
@@ -95,6 +96,7 @@
           await signInWithEmailAndPassword(auth, emailInput.value.trim(), passInput.value);
         }
         message.textContent = 'Success!';
+        window.location.href = 'dashboard.html';
       } catch (err) {
         message.textContent = friendly(err.code);
       }

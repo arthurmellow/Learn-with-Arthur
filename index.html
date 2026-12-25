@@ -93,5 +93,13 @@
   
   <script type="module" src="firebase-sync.js"></script>
 <script src="home-locks.js"></script>
+
+<script type="module">
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  const skipped = localStorage.getItem('skipLogin') === 'yes';
+  onAuthStateChanged(getAuth(), function (user) {
+    if (!user && !skipped) window.location.href = 'login.html';
+  });
+</script>
 </body>
 </html>
