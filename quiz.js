@@ -21,6 +21,7 @@ options.forEach(function (btn) {
     if (btn.dataset.correct === 'true') {
       btn.classList.add('correct');
       localStorage.setItem('lesson' + lessonNumber + 'Passed', 'yes');
+      if (window.saveLessonToCloud) window.saveLessonToCloud(lessonNumber);
       unlock();
     } else {
       btn.classList.add('wrong');

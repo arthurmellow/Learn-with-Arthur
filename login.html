@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in | Learn With Arthur</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-box { max-width: 420px; margin: 40px auto; padding: 24px; background: #fff8dc; border: 2px solid #2b2118; border-radius: 6px; box-shadow: 6px 6px 0 #2b2118; }
+    .login-box label { display: block; margin-top: 14px; font-weight: bold; }
+    .login-box input { width: 100%; padding: 10px; margin-top: 6px; border: 2px solid #2b2118; border-radius: 6px; font-family: inherit; font-size: 1rem; box-sizing: border-box; background: #ffffff; color: #2b2118; }
+    .login-box input:focus { outline: none; border-color: #e8590c; box-shadow: 0 0 0 3px rgba(232, 89, 12, 0.3); }
+    .login-box button { margin-top: 18px; padding: 10px 16px; border: 2px solid #2b2118; background: #e8590c; color: white; border-radius: 6px; cursor: pointer; font-family: inherit; font-size: 1rem; width: 100%; }
+    .login-box .switch { background: white; color: #2b2118; margin-top: 10px; }
+    #login-message { margin-top: 14px; font-weight: bold; min-height: 1.4em; }
+    .back-link { display: block; text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="login-box">
+      <h1 id="form-title">Log in</h1>
+      <p id="form-sub">Log in to save your progress on every device.</p>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password" autocomplete="current-password">
+
+      <button id="main-btn">Log in</button>
+      <button id="switch-btn" class="switch">I'm new, create an account</button>
+      <button id="logout-btn" class="switch" style="display:none">Log out</button>
+
+      <p id="login-message"></p>
+    </div>
+    <a class="back-link" href="index.html">&larr; Back to home</a>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBlIsSQC-Cq0Jsqvo5XrqWT3_jfKa4mm6A",
+      authDomain: "learn-with-arthur.firebaseapp.com",
+      projectId: "learn-with-arthur",
+      storageBucket: "learn-with-arthur.firebasestorage.app",
+      messagingSenderId: "425797214760",
+      appId: "1:425797214760:web:1652964b9d041dead24b1d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    const title = document.getElementById('form-title');
+    const sub = document.getElementById('form-sub');
+    const emailInput = document.getElementById('email');
+    const passInput = document.getElementById('password');
+    const mainBtn = document.getElementById('main-btn');
+    const switchBtn = document.getElementById('switch-btn');
+    const logoutBtn = document.getElementById('logout-btn');
+    const message = document.getElementById('login-message');
+
+    let creating = false;
+
+    function setMode(isCreating) {
+      creating = isCreating;
+      title.textContent = creating ? 'Create account' : 'Log in';
+      sub.textContent = creating ? 'Make an account so your progress is saved.' : 'Log in to save your progress on every device.';
+      mainBtn.textContent = creating ? 'Create account' : 'Log in';
+      switchBtn.textContent = creating ? 'I have an account, log in' : "I'm new, create an account";
+      passInput.autocomplete = creating ? 'new-password' : 'current-password';
+      message.textContent = '';
+    }
+
+    switchBtn.addEventListener('click', function () { setMode(!creating); });
+
+    function friendly(code) {
+      if (code === 'auth/invalid-email') return 'That email does not look right.';
+      if (code === 'auth/missing-password') return 'Please type a password.';
+      if (code === 'auth/weak-password') return 'Password needs at least 6 characters.';
+      if (code === 'auth/email-already-in-use') return 'That email already has an account. Try logging in.';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Email or password is wrong.';
+      if (code === 'auth/network-request-failed') return 'No internet connection. Try again.';
+      return 'Something went wrong. (' + code + ')';
+    }
+
+    mainBtn.addEventListener('click', async function () {
+      message.textContent = 'One moment...';
+      try {
+        if (creating) {
+          await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passInput.value);
+        } else {
+          await signInWithEmailAndPassword(auth, emailInput.value.trim(), passInput.value);
+        }
+        message.textContent = 'Success!';
+      } catch (err) {
+        message.textContent = friendly(err.code);
+      }
+    });
+
+    logoutBtn.addEventListener('click', async function () {
+      await signOut(auth);
+      message.textContent = 'You are logged out.';
+    });
+
+    onAuthStateChanged(auth, function (user) {
+      if (user) {
+        title.textContent = 'You are logged in';
+        sub.textContent = 'Logged in as ' + user.email;
+        emailInput.style.display = 'none';
+        passInput.style.display = 'none';
+        document.querySelectorAll('.login-box label').forEach(function (l) { l.style.display = 'none'; });
+        mainBtn.style.display = 'none';
+        switchBtn.style.display = 'none';
+        logoutBtn.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
